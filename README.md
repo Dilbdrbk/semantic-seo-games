@@ -4,6 +4,8 @@ Free browser games that teach semantic SEO, from beginner to pro. Each game teac
 
 Built by [Dil Bahadur B.K.](https://dilbdrbk.com.np/), a semantic SEO consultant in Nepal.
 
+**Play it live:** [dilbdrbk.com.np/games/](https://dilbdrbk.com.np/games/). The site uses the same scripts from `assets/js/`. Only its page layout differs.
+
 ## Roadmap
 
 | Level | Theme | Games | Status |
@@ -20,7 +22,7 @@ Score 70% or more to pass a game. Pass every game in a level to earn its badge.
 
 ```
 index.html                     hub and roadmap
-games/<game-slug>/index.html   one page per game
+<game-slug>/index.html         one page per game
 assets/css/games.css           all styles
 assets/js/engine.js            shared engine: levels, progress, results, badges
 assets/js/data-level1.js       Level 1 question banks (with Wikidata IDs and sources)
@@ -40,7 +42,7 @@ Then open http://localhost:8767/.
 ## Add a game
 
 1. Add its question bank to a `data-levelN.js` file. Every answer needs a source.
-2. Copy a game page from `games/` and a game script from `assets/js/`.
+2. Copy a game folder (such as `triple-builder/`) and a game script from `assets/js/`.
 3. Register the game in `LEVELS` in `assets/js/engine.js` and add its card to `index.html`.
 4. End the game with `SSG.results(stage, { id, score, total, onRetry })`.
 

@@ -13,9 +13,9 @@
       name: "Speak Entity",
       badge: "Entity Speaker",
       games: [
-        { id: "entity-or-keyword", title: "Entity or Keyword?", href: "games/entity-or-keyword/" },
-        { id: "glossary-match", title: "Glossary Match", href: "games/glossary-match/" },
-        { id: "triple-builder", title: "Triple Builder", href: "games/triple-builder/" }
+        { id: "entity-or-keyword", title: "Entity or Keyword?", href: "entity-or-keyword/" },
+        { id: "glossary-match", title: "Glossary Match", href: "glossary-match/" },
+        { id: "triple-builder", title: "Triple Builder", href: "triple-builder/" }
       ]
     }
   ];
@@ -87,8 +87,16 @@
     });
   }
 
-  function root() { return document.body.getAttribute("data-root") || ""; }
-  function hubUrl() { return new URL(root() || "./", window.location.href).href; }
+  /* Paths come from data attributes, so the same engine runs on dilbdrbk.com.np/games/
+     and in the standalone repo: data-ssg-home = the roadmap page, data-ssg-base = the folder
+     that holds the game folders. */
+  function attr(name, fallback) {
+    var el = document.querySelector("[data-ssg-" + name + "]");
+    return el ? el.getAttribute("data-ssg-" + name) : fallback;
+  }
+  function home() { return attr("home", "./"); }
+  function base() { return attr("base", "./"); }
+  function hubUrl() { return new URL(home(), window.location.href).href; }
 
   function badgeSvg(level) {
     var words = level.badge.toUpperCase();
@@ -147,9 +155,9 @@
     again.addEventListener("click", opts.onRetry);
     actions.appendChild(again);
     if (next) {
-      actions.appendChild(h("a", { class: "btn" + (passed ? "" : " btn-ghost"), href: root() + next.href }, ["Next: " + next.title]));
+      actions.appendChild(h("a", { class: "btn" + (passed ? "" : " btn-ghost"), href: base() + next.href }, ["Next: " + next.title]));
     }
-    actions.appendChild(h("a", { class: "btn btn-ghost", href: root() || "./" }, ["Back to the roadmap"]));
+    actions.appendChild(h("a", { class: "btn btn-ghost", href: home() }, ["Back to the roadmap"]));
     kids.push(actions);
 
     if (level && levelDone(level)) { kids.push(badgeCard(level)); }
@@ -203,8 +211,8 @@
     hub: hub
   };
 
-  document.documentElement.className += " js";
-  if (document.body && document.body.getAttribute("data-page") === "hub") {
+  if (!document.documentElement.classList.contains("js")) { document.documentElement.classList.add("js"); }
+  if (document.querySelector("[data-ssg-hub]")) {
     hub();
   }
 })();

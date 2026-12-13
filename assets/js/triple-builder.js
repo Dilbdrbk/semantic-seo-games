@@ -128,9 +128,9 @@
     fb.innerHTML = "";
     fb.appendChild(h("p", { class: "verdict " + (allRight ? "ok" : "no") }, [allRight ? "Right: that is the triple." : "Not quite. Here is the triple:"]));
     fb.appendChild(h("div", { class: "mini-graph", "aria-label": t.s + ", " + t.p + ", " + t.o }, [
-      h("span", { class: "node center" }, [t.s]),
-      h("span", { class: "edge" }, ["— " + t.p + " →"]),
-      h("span", { class: "node" }, [t.o])
+      h("span", { class: "mg-node center" }, [t.s]),
+      h("span", { class: "mg-edge" }, ["— " + t.p + " →"]),
+      h("span", { class: "mg-node" }, [t.o])
     ]));
     fb.appendChild(h("p", null, ["The fact is about " + t.s + ", so it is the subject. “" + t.p + "” is the attribute, and " + t.o + " is its value."]));
     fb.appendChild(h("p", { class: "src", html:

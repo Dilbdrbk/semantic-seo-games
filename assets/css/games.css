@@ -154,9 +154,9 @@ button { font: inherit; font-stretch: var(--stretch); color: inherit; }
 .chip:hover { border-color: var(--accent); }
 .chip.is-used { visibility: hidden; }
 .mini-graph { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-weight: 800; }
-.mini-graph .node { padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-raise); }
-.mini-graph .node.center { border-color: var(--accent); }
-.mini-graph .edge { color: var(--accent); font-weight: 700; }
+.mini-graph .mg-node { padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-raise); }
+.mini-graph .mg-node.center { border-color: var(--accent); }
+.mini-graph .mg-edge { color: var(--accent); font-weight: 700; }
 
 /* Results */
 .results { text-align: center; }
